@@ -1,14 +1,13 @@
-// import 'dart:developer';
-
-// import 'package:firebase_auth/firebase_auth.dart';
+// ignore_for_file: use_build_context_synchronously, unused_local_variable
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-// import 'package:tasky_app/core/utils/dialog_app.dart';
+import 'package:tasky_app/core/utils/dialog_app.dart';
 import 'package:tasky_app/core/utils/validator_app.dart';
+import 'package:tasky_app/features/auth/screens/home_screen.dart';
 import 'package:tasky_app/features/auth/screens/register_screen.dart';
 import 'package:tasky_app/features/auth/widgets/material_button_widget.dart';
 import 'package:tasky_app/features/auth/widgets/state_user_auth.dart';
 import 'package:tasky_app/features/auth/widgets/text_form_field_widget.dart';
-// import 'package:tasky_app/features/home/screen/home_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
@@ -76,6 +75,7 @@ class LoginScreen extends StatelessWidget {
                 SizedBox(height: 5),
                 TextFormFieldWidget(
                   controller: password,
+                  isPassword: true,
                   hintText: "Enter your Password",
                   validator: ValidatorApp.validatePassword,
                 ),
@@ -120,5 +120,24 @@ class LoginScreen extends StatelessWidget {
     required String email,
     required String password,
     required BuildContext context,
-  }) async {}
+  }) async {
+    showLoadingUi(context);
+    try {
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      Navigator.of(context).pop();
+      Navigator.of(context).pushNamed(HomeScreen.routeName);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') {
+        showErorrUi(context: context, error: 'No user found for that email.');
+      } else if (e.code == 'wrong-password') {
+        showErorrUi(
+          context: context,
+          error: 'Wrong password provided for that user.',
+        );
+      }
+    }
+  }
 }

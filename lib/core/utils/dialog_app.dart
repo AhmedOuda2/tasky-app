@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tasky_app/core/utils/app_colors.dart';
 
-void showLoadingUi({required BuildContext context}) {
+void showLoadingUi(BuildContext context) {
   showDialog(
     context: context,
     builder: (context) => AlertDialog(

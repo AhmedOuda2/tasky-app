@@ -1,8 +1,4 @@
-// import 'dart:developer';
-
-// import 'package:firebase_auth/firebase_auth.dart';
-import 'dart:developer';
-
+// ignore_for_file: use_build_context_synchronously
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:tasky_app/core/utils/dialog_app.dart';
@@ -106,6 +102,7 @@ class RegisterScreen extends StatelessWidget {
                 SizedBox(height: 5),
                 TextFormFieldWidget(
                   controller: password,
+                  isPassword: true,
                   hintText: "Enter your Password",
                   validator: ValidatorApp.validatePassword,
                 ),
@@ -122,6 +119,7 @@ class RegisterScreen extends StatelessWidget {
                 TextFormFieldWidget(
                   controller: confirmPassword,
                   hintText: "Enter your Confirm Password",
+                  isPassword: true,
                   validator: (value) => ValidatorApp.validateConfirmPassword(
                     value,
                     password.text,
@@ -169,8 +167,9 @@ class RegisterScreen extends StatelessWidget {
     required String password,
     required BuildContext context,
   }) async {
-    showLoadingUi(context: context);
+    showLoadingUi(context);
     try {
+      // ignore: unused_local_variable
       final credential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(email: email, password: password);
       Navigator.of(context).pop();
