@@ -65,6 +65,7 @@ class DefaultFirebaseOptions {
     storageBucket: 'tasky-app-57f5d.firebasestorage.app',
     iosBundleId: 'com.example.taskyApp',
   );
+
 }
 // Splash Screen Helper:f
 
